@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Valima Reception · Juned &amp; Misba</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Jost:wght@300;400;500&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#06201f;--deep:#0a3331;--teal:#14706b;--gold:#d9b25f;--gold2:#f6e3a8;--ivory:#f7f0e1;--rose:#a8404a;
+--serif:'Cormorant Garamond',Georgia,serif;--script:'Great Vibes','Brush Script MT',cursive;--sans:'Jost',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#06201f}}
+:root[data-theme="dark"]{--ink:#06201f}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:radial-gradient(120% 80% at 50% 0%,var(--deep),var(--ink) 70%) fixed var(--ink);color:var(--ivory);font-family:var(--serif);font-size:20px;line-height:1.6;overflow-x:hidden}
+body.lock{overflow:hidden}
+#dust,#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#dust{z-index:0}#confetti{z-index:60}
+section{position:relative;z-index:1;padding:88px 22px;text-align:center;max-width:820px;margin:0 auto}
+.gold{background:linear-gradient(100deg,var(--gold) 20%,var(--gold2) 40%,var(--gold) 60%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+.script{font-family:var(--script);font-weight:400;line-height:1.1}
+.sans{font-family:var(--sans);font-weight:300;letter-spacing:.04em}
+.rv{opacity:0;transform:translateY(34px) scale(.97);filter:blur(6px);transition:opacity 1s,transform 1s,filter 1s}
+.rv.in{opacity:1;transform:none;filter:none}
+/* Gate */
+#gate{position:fixed;inset:0;z-index:100;display:flex;pointer-events:auto}
+#gate .door{flex:1;background:linear-gradient(180deg,#0b3d3a,#041817);transition:transform 1.6s cubic-bezier(.77,0,.18,1);position:relative;overflow:hidden}
+#gate .door::before{content:"";position:absolute;inset:14px;border:1px solid var(--gold);opacity:.6;border-radius:200px 200px 0 0}
+#gate .door::after{content:"";position:absolute;inset:30px;border:1px solid var(--gold);opacity:.3;border-radius:190px 190px 0 0}
+#gate .l{border-right:1px solid var(--gold)}#gate .r{border-left:1px solid var(--gold)}
+#gate.open .l{transform:translateX(-101%)}#gate.open .r{transform:translateX(101%)}
+#gate.open .seal{opacity:0;transform:translate(-50%,-50%) scale(2) rotate(90deg)}
+.seal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:min(76vw,290px);aspect-ratio:1;border-radius:50%;border:1px solid var(--gold);background:radial-gradient(circle,#0f4a46,#062624);color:var(--gold2);cursor:pointer;font-family:var(--serif);transition:opacity .9s,transform 1.2s;display:grid;place-content:center;gap:4px;box-shadow:0 0 0 8px rgba(217,178,95,.08),0 0 60px rgba(217,178,95,.25);animation:pulse 2.6s ease-in-out infinite}
+.seal b{font-family:var(--script);font-weight:400;font-size:42px;line-height:1}
+.seal span{font-size:17px;font-style:italic;opacity:.85}
+@keyframes pulse{50%{box-shadow:0 0 0 18px rgba(217,178,95,0),0 0 90px rgba(217,178,95,.45)}}
+/* Hero */
+#hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px}
+.star{position:absolute;width:min(135vw,780px);top:50%;left:50%;margin:calc(min(135vw,780px)/-2) 0 0 calc(min(135vw,780px)/-2);opacity:.2;animation:spin 90s linear infinite;z-index:-1}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bis{font-family:'Amiri','Traditional Arabic',serif;font-size:clamp(28px,7vw,38px);line-height:1.8;color:var(--gold2);opacity:0}
+h1{font-size:clamp(54px,15vw,104px);margin:6px 0}
+h1 .ch{display:inline-block;opacity:0;transform:translateY(40px) rotate(6deg)}
+.go h1 .ch{animation:pop .9s forwards cubic-bezier(.2,.9,.3,1.3)}
+@keyframes pop{to{opacity:1;transform:none}}
+.go .bis{animation:fade 1.4s .2s forwards}
+@keyframes fade{to{opacity:1}}
+.names{font-size:clamp(34px,9vw,54px);color:var(--gold2)}
+.amp{font-family:var(--script);color:var(--rose);font-size:44px;display:inline-block;animation:beat 2.4s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.25)}}
+.orn{display:flex;align-items:center;gap:12px;justify-content:center;color:var(--gold);margin:6px auto;width:min(80%,360px)}
+.orn::before,.orn::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.orn::after{transform:scaleX(-1)}
+.cue{margin-top:26px;font-family:var(--sans);font-size:13px;letter-spacing:.2em;color:var(--gold);animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(10px)}}
+/* Invite text */
+.host{font-size:clamp(30px,8vw,44px);color:var(--gold2)}
+.small{font-size:17px;opacity:.82}
+p+p,.small+.host,.host+.small{margin-top:10px}
+.frame{border:1px solid rgba(217,178,95,.5);border-radius:26px;padding:34px 20px;background:rgba(255,255,255,.03);backdrop-filter:blur(4px);position:relative}
+.frame::before{content:"";position:absolute;inset:7px;border:1px solid rgba(217,178,95,.2);border-radius:20px;pointer-events:none}
+.with{margin:18px 0;font-family:var(--script);font-size:38px;color:var(--rose)}
+/* Scratch */
+h2{font-family:var(--script);font-weight:400;font-size:clamp(40px,10vw,60px);margin-bottom:6px}
+.card{position:relative;margin:30px auto 0;width:min(100%,460px);height:290px;border-radius:24px;overflow:hidden;box-shadow:0 20px 70px rgba(0,0,0,.5),0 0 0 1px var(--gold)}
+.date{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;background:radial-gradient(circle at 50% 30%,#fff9ea,#efdcae);color:#4a2a12;padding:16px}
+.date .day{font-family:var(--sans);letter-spacing:.2em;font-size:15px;color:var(--rose)}
+.date .num{font-size:92px;line-height:1;font-weight:600;color:#7b2a35}
+.date .mon{font-size:30px;font-weight:600}
+.date .hij{font-style:italic;font-size:21px;margin-top:6px}
+.date .tm{font-family:var(--sans);font-size:15px;margin-top:8px;color:#6b4a1c}
+#scratch{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;transition:opacity 1s}
+#scratch.done{opacity:0;pointer-events:none}
+.hint{margin-top:16px;font-family:var(--sans);font-size:15px;color:var(--gold2);transition:opacity .5s}
+.btn{margin-top:12px;background:none;border:1px solid var(--gold);color:var(--gold2);padding:10px 22px;border-radius:40px;font-family:var(--sans);font-size:14px;cursor:pointer;transition:background .3s,color .3s}
+.btn:hover,.btn:focus-visible{background:var(--gold);color:var(--ink);outline:none}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:440px;margin:34px auto 0}
+.cd div{border:1px solid rgba(217,178,95,.45);border-radius:16px;padding:14px 4px;background:rgba(255,255,255,.04)}
+.cd b{display:block;font-size:36px;font-weight:600;color:var(--gold2);font-variant-numeric:tabular-nums}
+.cd span{font-family:var(--sans);font-size:12px;letter-spacing:.14em;opacity:.75}
+/* Venue */
+.pin{font-size:34px;display:inline-block;animation:drop 2.2s ease-in-out infinite}
+@keyframes drop{50%{transform:translateY(-10px)}}
+.venue{font-size:clamp(30px,8vw,42px);color:var(--gold2);margin-top:8px}
+a.btn{display:inline-block;text-decoration:none}
+footer{position:relative;z-index:1;text-align:center;padding:40px 22px 70px;font-size:18px;opacity:.9}
+footer small{display:block;margin-top:14px;font-family:var(--sans);font-size:12px;opacity:.55}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}.rv,h1 .ch,.bis{opacity:1;transform:none;filter:none}.star{display:none}}
+</style>
+</head>
+<body class="lock">
+<canvas id="dust"></canvas><canvas id="confetti"></canvas>
+
+<div id="gate">
+  <div class="door l"></div><div class="door r"></div>
+  <button class="seal" id="seal" aria-label="Open the invitation"><span>You’re invited</span><b>Misba &amp; Juned</b><span>Tap to open</span></button>
+</div>
+
+<section id="hero">
+  <svg class="star" viewBox="0 0 200 200" fill="none" stroke="#d9b25f" stroke-width=".5" aria-hidden="true">
+    <rect x="40" y="40" width="120" height="120"/><rect x="40" y="40" width="120" height="120" transform="rotate(45 100 100)"/>
+    <rect x="62" y="62" width="76" height="76"/><rect x="62" y="62" width="76" height="76" transform="rotate(45 100 100)"/>
+    <circle cx="100" cy="100" r="60"/><circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="30"/>
+  </svg>
+  <p class="bis" lang="ar" dir="rtl">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</p>
+  <div class="orn">✦</div>
+  <h1 class="script gold" id="title" aria-label="Valima Reception">Valima Reception</h1>
+  <div class="orn">✦</div>
+  <p class="names script">Shaikh Gulam Juned <span class="amp">&amp;</span> Misba Fatema</p>
+  <p class="sans small">Saturday · 26 December 2026 · Purna</p>
+  <a class="cue" href="#invite" style="text-decoration:none">SCROLL</a>
+</section>
+
+<section id="invite">
+  <div class="frame rv">
+    <p class="host script">Mrs. &amp; Mr. Shaikh Gulam Wahid</p>
+    <p class="small">S/o (Late) Shaikh Gulam Hyder Sahab<br>R/o Panchsheel Nagar, Purna, Dist. Parbhani</p>
+    <p style="margin-top:16px">request the pleasure of your company on the auspicious occasion of the Valima Reception of their son</p>
+    <p class="host script gold" style="font-size:clamp(40px,11vw,60px);margin-top:14px">Shaikh Gulam Juned</p>
+    <p class="small">S/o Shaikh Gulam Wahid<br>R/o Panchsheel Nagar, Purna, Dist. Parbhani</p>
+    <div class="with">with</div>
+    <p class="host script gold" style="font-size:clamp(40px,11vw,60px)">Misba Fatema</p>
+    <p class="small">D/o Abdullah Khan Sahab<br>R/o Chaupala, Water Tank, Nanded</p>
+  </div>
+</section>
+
+<section id="date">
+  <h2 class="gold rv">Save the date</h2>
+  <p class="small rv">Scratch the golden card to reveal it</p>
+  <div class="card rv" id="card">
+    <div class="date">
+      <div class="day">SATURDAY</div>
+      <div class="num">26</div>
+      <div class="mon">December 2026</div>
+      <div class="hij">16 Rajjab 1448 H</div>
+      <div class="tm">After Namaz-e-Maghrib</div>
+    </div>
+    <canvas id="scratch"></canvas>
+  </div>
+  <p class="hint" id="hint">✦ Use your finger or mouse ✦</p>
+  <button class="btn" id="reveal">Reveal the date</button>
+  <div class="cd rv" aria-live="off">
+    <div><b id="d">--</b><span>DAYS</span></div><div><b id="h">--</b><span>HOURS</span></div>
+    <div><b id="m">--</b><span>MINS</span></div><div><b id="s">--</b><span>SECS</span></div>
+  </div>
+</section>
+
+<section id="venue">
+  <div class="frame rv">
+    <div class="pin">📍</div>
+    <p class="sans small">Place of Valima</p>
+    <p class="venue script gold">Railway Community Hall</p>
+    <p class="small">Railway Station, Purna, Dist. Parbhani</p>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Railway+Community+Hall+Purna+Parbhani" target="_blank" rel="noopener">Open in Maps</a>
+  </div>
+</section>
+
+<footer class="rv">
+  <div class="orn">✦</div>
+  <p>With best compliments from</p>
+  <p class="script gold" style="font-size:36px">All Relatives &amp; Friends</p>
+  <small>Invitation card by Muhammad Danish · Instagram: danish_3190</small>
+</footer>
+
+<script>
+(function(){
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Title letters */
+var t=document.getElementById('title'),txt=t.textContent;t.textContent='';
+txt.split('').forEach(function(c,i){var s=document.createElement('span');s.className='ch';s.textContent=c===' '?'\u00a0':c;s.style.animationDelay=(.5+i*.07)+'s';t.appendChild(s)});
+/* Gate */
+var gate=document.getElementById('gate');
+document.getElementById('seal').onclick=function(){
+ gate.classList.add('open');document.body.classList.remove('lock');
+ document.getElementById('hero').classList.add('go');
+ setTimeout(function(){gate.style.display='none'},1800);
+};
+/* Scroll reveal */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+/* Golden dust */
+var dc=document.getElementById('dust'),dx=dc.getContext('2d'),P=[],W,H;
+function rs(){W=dc.width=innerWidth;H=dc.height=innerHeight}rs();addEventListener('resize',rs);
+for(var i=0;i<55;i++)P.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2+.4,v:Math.random()*.4+.1,p:Math.random()*6});
+(function loop(){dx.clearRect(0,0,W,H);
+ P.forEach(function(p){p.y-=p.v;p.p+=.02;p.x+=Math.sin(p.p)*.3;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}
+ dx.globalAlpha=.25+.5*Math.abs(Math.sin(p.p));dx.fillStyle='#f6e3a8';dx.beginPath();dx.arc(p.x,p.y,p.r,0,7);dx.fill()});
+ if(!reduce)requestAnimationFrame(loop)})();
+/* Confetti */
+var cc=document.getElementById('confetti'),cx=cc.getContext('2d'),C=[],run=false;
+function burst(){cc.width=innerWidth;cc.height=innerHeight;var cols=['#d9b25f','#f6e3a8','#a8404a','#14706b','#f7f0e1'];
+ for(var i=0;i<150;i++)C.push({x:innerWidth/2,y:innerHeight*.55,vx:(Math.random()-.5)*16,vy:-Math.random()*17-3,w:Math.random()*8+4,h:Math.random()*5+3,a:Math.random()*6,va:(Math.random()-.5)*.4,c:cols[i%5]});
+ if(!run){run=true;step()}}
+function step(){cx.clearRect(0,0,cc.width,cc.height);
+ C=C.filter(function(p){p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.a+=p.va;return p.y<cc.height+20});
+ C.forEach(function(p){cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore()});
+ if(C.length)requestAnimationFrame(step);else run=false}
+/* Scratch card */
+var sc=document.getElementById('scratch'),sx=sc.getContext('2d'),card=document.getElementById('card'),down=false,done=false,n=0,sw,sh;
+function paint(){var r=card.getBoundingClientRect(),d=devicePixelRatio||1;sw=r.width;sh=r.height;sc.width=sw*d;sc.height=sh*d;sx.setTransform(d,0,0,d,0,0);
+ var g=sx.createLinearGradient(0,0,sw,sh);g.addColorStop(0,'#b78a2f');g.addColorStop(.3,'#f6e3a8');g.addColorStop(.55,'#c9a049');g.addColorStop(.8,'#f3d98c');g.addColorStop(1,'#a87a25');
+ sx.fillStyle=g;sx.fillRect(0,0,sw,sh);
+ for(var i=0;i<900;i++){sx.fillStyle='rgba(255,255,255,'+Math.random()*.18+')';sx.fillRect(Math.random()*sw,Math.random()*sh,2,2)}
+ sx.strokeStyle='rgba(90,55,10,.45)';sx.lineWidth=1;sx.strokeRect(12,12,sw-24,sh-24);sx.strokeRect(18,18,sw-36,sh-36);
+ sx.fillStyle='#5b3a0c';sx.textAlign='center';sx.font='italic 600 34px Cormorant Garamond,Georgia,serif';sx.fillText('Scratch to reveal',sw/2,sh/2-4);
+ sx.font='400 16px Jost,sans-serif';sx.fillText('the day of the Valima',sw/2,sh/2+28);sx.font='28px serif';sx.fillText('✦',sw/2,sh/2-60)}
+paint();document.fonts&&document.fonts.ready.then(function(){if(!done&&!n)paint()});
+function pos(e){var r=sc.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+var last=null;
+function draw(e){if(!down||done)return;var p=pos(e);sx.globalCompositeOperation='destination-out';sx.lineWidth=46;sx.lineCap='round';sx.lineJoin='round';
+ sx.beginPath();sx.moveTo(last.x,last.y);sx.lineTo(p.x,p.y);sx.stroke();last=p;n++;if(n%6===0)check()}
+sc.addEventListener('pointerdown',function(e){down=true;sc.setPointerCapture(e.pointerId);last=pos(e);draw(e);document.getElementById('hint').style.opacity=.4});
+sc.addEventListener('pointermove',draw);
+sc.addEventListener('pointerup',function(){down=false;check()});
+sc.addEventListener('pointercancel',function(){down=false});
+function check(){if(done)return;var d=sx.getImageData(0,0,sc.width,sc.height).data,c=0,t=0;
+ for(var i=3;i<d.length;i+=64){t++;if(d[i]===0)c++}if(c/t>.5)finish()}
+function finish(){if(done)return;done=true;sc.classList.add('done');burst();
+ var h=document.getElementById('hint');h.style.opacity=1;h.textContent='✦ Saturday, 26 December 2026 · After Maghrib ✦';document.getElementById('reveal').style.display='none'}
+document.getElementById('reveal').onclick=finish;
+addEventListener('resize',function(){if(!done&&!n)paint()});
+/* Countdown */
+var tg=new Date(2026,11,26,18,0,0).getTime();
+function tick(){var ms=tg-Date.now();if(ms<0)ms=0;var s=Math.floor(ms/1000),v={d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60};
+ for(var k in v)document.getElementById(k).textContent=String(v[k]).padStart(2,'0')}
+tick();setInterval(tick,1000);
+})();
+</script>
+</body>
+</html>
